@@ -31,5 +31,8 @@
   },
   "close": {
     "message": "Fechar"
+  },
+  "actionBarUnavailable": {
+    "message": "Conversa indisponível na lista atual. Aguarde o carregamento ou selecione outra conversa."
   }
 }

@@ -39,6 +39,10 @@ Run in Firefox:
 pnpm wxt -b firefox
 ```
 
+## Regression tests
+
+Run `pnpm test` with Chromium or Chrome installed (`CHROME_BIN` can override the executable). Tests exercise real DOM fixtures for the old and current Bitrix markup without accessing a portal. Run `pnpm check` for the full TypeScript check.
+
 ## Build
 
 Build for Chrome:
@@ -59,7 +63,9 @@ pnpm wxt zip -b firefox --mv3
 
 ## Notes
 
-- Chat data is read from the recent chat sidebar
+- Chat data is read from the visible recent chat sidebar
+- Cached entries are scoped to the portal origin and expire after 10 minutes; the live sidebar, even when empty, is authoritative
+- Chat selection uses exact dialog IDs; avatars and titles support both old and current markup
 - No external backend is required
 
 

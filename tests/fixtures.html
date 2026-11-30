@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+.bx-im-list-base__scroll-container {width: 300px; min-height: 20px}
+.bx-im-list-recent-item__wrap, [data-testid^="im-recent-item-"][data-id] {height: 30px}
+</style></head><body>
+<div id="hidden" style="display:none" class="bx-im-list-base__scroll-container">
+ <div class="bx-im-list-base__general_container"><div class="bx-im-list-recent-item__wrap" data-id="999" aria-label="Hidden"></div></div>
+</div>
+<div id="recent" class="bx-im-list-base__scroll-container">
+ <div data-testid="im-recent-pinned-items"><div>
+  <div data-testid="im-recent-item-chat42" data-id="chat42" aria-label="Current group" aria-current="true">
+   <div class="bx-im-list-recent-item__container"><div class="bx-im-list-recent-item__avatar_content">
+    <div class="ui-avatar"><svg width="12" height="12"><image xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="data:image/png;base64,AA=="/></svg></div>
+   </div><div class="bx-im-list-recent-item__content_header"><span class="bx-im-chat-title__content" title="Tooltip"><span class="bx-im-chat-title__text">Current group</span></span></div></div>
+  </div>
+ </div></div>
+ <div data-testid="im-recent-general-items">
+  <div class="bx-im-list-recent-item__wrap" data-id="42">
+   <div class="bx-im-list-recent-item__container"><div class="bx-im-list-recent-item__avatar_content">
+    <img class="bx-im-legacy-avatar__content --image" src="data:image/png;base64,AQ==">
+   </div><div class="bx-im-list-recent-item__content_header"><span class="bx-im-chat-title__content" title="Tooltip"><span class="bx-im-chat-title__text">Current user</span></span></div></div>
+  </div>
+  <div class="bx-im-list-recent-item__wrap" data-id="43">
+   <div class="bx-im-list-recent-item__content_header"><span class="bx-im-chat-title__text" title="Old user">Old user</span></div>
+   <div class="bx-im-list-recent-item__avatar_content"><img class="bx-im-avatar__content --image" src="data:image/png;base64,Ag=="></div>
+  </div>
+  <div class="bx-im-list-recent-item__wrap" data-id="44"></div>
+  <div class="bx-im-list-recent-item__wrap" data-id="45" aria-label="Notes"><div class="bx-im-self-chat-avatar__container"></div></div>
+  <div class="bx-im-list-recent-item__wrap" data-id="46" aria-label="Old notes"><div class="bx-im-notes-avatar__container"></div></div>
+  <div class="bx-im-list-recent-item__wrap" data-id="43" aria-label="Duplicate"></div>
+ </div>
+</div>
+<div id="other" class="bx-im-list-base__scroll-container"><div class="bx-im-list-base__general_container">
+ <div class="bx-im-list-recent-item__wrap" data-id="100" aria-label="Other list"></div>
+</div></div>
+<textarea data-testid="im-textarea-input" style="display:none"></textarea>
+<textarea data-testid="im-textarea-input" disabled></textarea>
+<textarea id="composer" data-testid="im-textarea-input">draft</textarea>
+<pre id="result">PENDING</pre>

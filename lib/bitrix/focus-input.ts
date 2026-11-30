@@ -1,26 +1,23 @@
-function placeCursorAtEnd(textarea: HTMLTextAreaElement) {
-  const length = textarea.value.length;
-
-  try {
-    textarea.setSelectionRange(length, length);
-  } catch {}
-}
+import { isVisible } from './sidebar-dom';
 
 export function focusMessageInput() {
-  const input =
-    document.querySelector<HTMLTextAreaElement>(
-      'textarea.bx-im-textarea__element',
-    ) ??
-    document.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder*="Digite @ ou +"]',
-    );
+  const selectors = [
+    'textarea[data-testid="im-textarea-input"]',
+    'textarea.bx-im-textarea__element',
+    'textarea[placeholder*="Digite @ ou +"]',
+  ];
 
-  if (!input) {
-    return false;
+  for (const selector of selectors) {
+    const input = Array.from(document.querySelectorAll<HTMLTextAreaElement>(selector))
+      .find(element => !element.matches(':disabled') && !element.readOnly && isVisible(element));
+    if (!input) continue;
+    input.focus();
+    if (document.activeElement !== input) continue;
+    try {
+      input.setSelectionRange(input.value.length, input.value.length);
+    } catch {}
+    return true;
   }
 
-  input.focus();
-  placeCursorAtEnd(input);
-
-  return true;
+  return false;
 }

@@ -8,6 +8,7 @@ import { t } from '../../lib/i18n';
 type ActionBarProps = {
   open: boolean;
   items: BitrixRecentItem[];
+  selectionError: string;
   onClose: () => void;
   onSelectItem: (item: BitrixRecentItem) => void;
 };
@@ -15,6 +16,7 @@ type ActionBarProps = {
 export function ActionBar({
   open,
   items,
+  selectionError,
   onClose,
   onSelectItem,
 }: ActionBarProps) {
@@ -68,6 +70,12 @@ export function ActionBar({
               className="h-11 w-full bg-transparent text-sm outline-none placeholder:text-zinc-400"
             />
           </div>
+
+          {selectionError && (
+            <div role="alert" className="px-4 py-2 text-sm text-amber-200">
+              {selectionError}
+            </div>
+          )}
 
           <ScrollArea.Root className="max-h-[430px]">
             <ScrollArea.Viewport className="max-h-[430px]">

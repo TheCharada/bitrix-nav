@@ -3,7 +3,7 @@
   "license": "MIT",
   "description": "Keyboard shortcuts for navigating Bitrix24 chats faster.",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "scripts": {
     "dev": "wxt",
@@ -16,7 +16,8 @@
     "zip:chrome": "wxt zip -b chrome --mv3",
     "zip:firefox": "wxt zip -b firefox --mv3",
     "check": "tsc --noEmit",
-    "postinstall": "wxt prepare"
+    "postinstall": "wxt prepare",
+    "test": "node tests/browser-regression.mjs"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "^1.1.11",
