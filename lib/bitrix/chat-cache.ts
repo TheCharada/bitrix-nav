@@ -1,6 +1,7 @@
 import type { BitrixRecentItem } from '../../types/bitrix';
 
-const STORAGE_KEY = 'bitrix-sidebar-chat-cache-v1';
+const CACHE_TTL_MS = 10 * 60 * 1000;
+const STORAGE_KEY = `bitrix-sidebar-chat-cache-v2:${location.origin}`;
 
 type CachePayload = {
   updatedAt: number;
@@ -86,7 +87,9 @@ export async function loadChatCache() {
   try {
     const payload = await storageGet<CachePayload>(STORAGE_KEY);
 
-    if (!payload?.items || !Array.isArray(payload.items)) {
+    if (!payload?.items || !Array.isArray(payload.items) ||
+        !Number.isFinite(payload.updatedAt) || payload.updatedAt > Date.now() ||
+        Date.now() - payload.updatedAt >= CACHE_TTL_MS) {
       return [];
     }
 

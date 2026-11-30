@@ -5,10 +5,12 @@ import { goToNextChat, goToPreviousChat } from '../../lib/bitrix/chat-navigation
 import { openBitrixChatByItem } from '../../lib/bitrix/open-chat';
 import { registerGlobalHotkeys } from '../../lib/hotkeys/register-hotkeys';
 import { subscribeRecentItems } from '../../lib/state/chat-store';
+import { t } from '../../lib/i18n';
 import type { BitrixRecentItem } from '../../types/bitrix';
 
 export default function App() {
   const [open, setOpen] = useState(false);
+  const [selectionError, setSelectionError] = useState('');
   const [items, setItems] = useState<BitrixRecentItem[]>([]);
 
 
@@ -24,6 +26,7 @@ export default function App() {
 
     return registerGlobalHotkeys({
       onToggle: () => {
+        setSelectionError('');
         setOpen((value) => !value);
       },
       onClose: () => {
@@ -46,11 +49,16 @@ export default function App() {
       open={open}
       items={items}
       onClose={() => setOpen(false)}
+      selectionError={selectionError}
       onSelectItem={(item) => {
 
 
-        openBitrixChatByItem(item);
-        setOpen(false);
+        if (openBitrixChatByItem(item)) {
+          setSelectionError('');
+          setOpen(false);
+        } else {
+          setSelectionError(t('actionBarUnavailable'));
+        }
       }}
     />
   );

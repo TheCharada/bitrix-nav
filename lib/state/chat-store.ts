@@ -1,6 +1,6 @@
 import type { BitrixRecentItem } from '../../types/bitrix';
 
-let domItems: BitrixRecentItem[] = [];
+let domItems: BitrixRecentItem[] | undefined;
 let cachedItems: BitrixRecentItem[] = [];
 
 const listeners = new Set<(items: BitrixRecentItem[]) => void>();
@@ -28,7 +28,7 @@ function dedupe(items: BitrixRecentItem[]) {
 }
 
 function getEffectiveItems() {
-  return domItems.length > 0 ? domItems : cachedItems;
+  return domItems ?? cachedItems;
 }
 
 function emit() {

@@ -31,5 +31,8 @@
   },
   "close": {
     "message": "Close"
+  },
+  "actionBarUnavailable": {
+    "message": "Chat unavailable in the current list. Wait for it to load or select another chat."
   }
 }

@@ -5,84 +5,55 @@ import { setRecentItemsFromDom } from '../state/chat-store';
 export function startSidebarChatSource() {
   let disposed = false;
   let timeoutId: number | undefined;
-  let lastFingerprint = '';
+  let lastFingerprint: string | undefined;
 
   const run = () => {
-    if (disposed) {
-      return;
-    }
-
+    if (disposed) return;
     const root = findSidebarRoot();
-
-    if (!root) {
-      return;
-    }
-
-    const items = extractSidebarChatItems();
-
-    if (items.length === 0) {
-      return;
-    }
-
-    const fingerprint = items
-      .map((item) => `${item.entityType}:${String(item.id)}:${item.title}`)
-      .join('|');
-
-    if (fingerprint === lastFingerprint) {
-      return;
-    }
-
+    // Before the first authoritative snapshot, cached entries may be displayed.
+    // After that, an absent sidebar must not leave stale live entries visible.
+    if (!root && lastFingerprint === undefined) return;
+    const items = root ? extractSidebarChatItems(root) : [];
+    const fingerprint = JSON.stringify(items);
+    if (fingerprint === lastFingerprint) return;
     lastFingerprint = fingerprint;
-
     setRecentItemsFromDom(items);
-    void saveChatCache(items);
+    if (root) void saveChatCache(items).catch(() => {});
   };
 
+  // Coalesce changes without resetting the timer: continuous mutations
+  // cannot indefinitely postpone refreshing the list.
   const schedule = () => {
-    if (disposed) {
-      return;
-    }
-
-    if (timeoutId) {
-      window.clearTimeout(timeoutId);
-    }
-
-    timeoutId = window.setTimeout(run, 120);
+    if (disposed || timeoutId !== undefined) return;
+    timeoutId = window.setTimeout(() => {
+      timeoutId = undefined;
+      run();
+    }, 120);
   };
 
   run();
-
-  const observer = new MutationObserver(() => {
-    schedule();
-  });
-
+  const observer = new MutationObserver(schedule);
   if (document.body) {
     observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-      attributes: true,
+      childList: true, subtree: true, characterData: true, attributes: true,
+      attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'aria-label',
+        'aria-current', 'data-id', 'data-testid', 'title', 'src', 'href', 'xlink:href'],
     });
   }
 
-  const onFocus = () => schedule();
   const onVisibility = () => {
-    if (document.visibilityState === 'visible') {
-      schedule();
-    }
+    if (document.visibilityState === 'visible') schedule();
   };
-
-  window.addEventListener('focus', onFocus);
+  window.addEventListener('focus', schedule);
+  window.addEventListener('resize', schedule);
   document.addEventListener('visibilitychange', onVisibility);
 
   return () => {
     disposed = true;
-
-    if (timeoutId) {
-      window.clearTimeout(timeoutId);
-    }
-
+    if (timeoutId !== undefined) window.clearTimeout(timeoutId);
     observer.disconnect();
-    window.removeEventListener('focus', onFocus);
+    window.removeEventListener('focus', schedule);
+    window.removeEventListener('resize', schedule);
     document.removeEventListener('visibilitychange', onVisibility);
   };
 }
